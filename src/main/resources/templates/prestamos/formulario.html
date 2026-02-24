@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Formulario Préstamo</title>
+    <!-- Bootstrap 5.3.8 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Barra de navegacion -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">📚 BiblioBox</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/alumnos">Alumnos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/prestamos">Préstamos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/informes">Informes KPI</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1 class="mb-4" th:text="${titulo}">Formulario Préstamo</h1>
+
+        <!-- Formulario -->
+        <form th:action="@{/prestamos/guardar}" th:object="${prestamo}" method="post" class="col-md-6">
+            
+            <!-- Campo oculto ID -->
+            <input type="hidden" th:field="*{id}"/>
+
+            <!-- Campo Titulo Libro -->
+            <div class="mb-3">
+                <label for="tituloLibro" class="form-label">Título del Libro *</label>
+                <input type="text" th:field="*{tituloLibro}" class="form-control" id="tituloLibro" required/>
+                <span class="text-danger" th:if="${#fields.hasErrors('tituloLibro')}" 
+                      th:errors="*{tituloLibro}">Error</span>
+            </div>
+
+            <!-- Campo Alumno -->
+            <div class="mb-3">
+                <label for="alumno" class="form-label">Alumno *</label>
+                <select th:field="*{alumno.id}" class="form-select" id="alumno" required>
+                    <option value="">Seleccionar alumno...</option>
+                    <option th:each="alumno : ${alumnos}" 
+                            th:value="${alumno.id}" 
+                            th:text="${alumno.nombre + ' - ' + alumno.curso}">
+                    </option>
+                </select>
+                <span class="text-danger" th:if="${#fields.hasErrors('alumno')}" 
+                      th:errors="*{alumno}">Error</span>
+            </div>
+
+            <!-- Campo Fecha Prestamo -->
+            <div class="mb-3">
+                <label for="fechaPrestamo" class="form-label">Fecha de Préstamo *</label>
+                <input type="date" th:field="*{fechaPrestamo}" class="form-control" id="fechaPrestamo" required/>
+                <span class="text-danger" th:if="${#fields.hasErrors('fechaPrestamo')}" 
+                      th:errors="*{fechaPrestamo}">Error</span>
+            </div>
+
+            <!-- Campo Devuelto -->
+            <div class="mb-3 form-check">
+                <input type="checkbox" th:field="*{devuelto}" class="form-check-input" id="devuelto"/>
+                <label class="form-check-label" for="devuelto">¿Devuelto?</label>
+            </div>
+
+            <!-- Campo Fecha Devolucion -->
+            <div class="mb-3">
+                <label for="fechaDevolucion" class="form-label">Fecha de Devolución</label>
+                <input type="date" th:field="*{fechaDevolucion}" class="form-control" id="fechaDevolucion"/>
+                <span class="text-danger" th:if="${#fields.hasErrors('fechaDevolucion')}" 
+                      th:errors="*{fechaDevolucion}">Error</span>
+            </div>
+
+            <!-- Botones -->
+            <div>
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a th:href="@{/prestamos}" class="btn btn-secondary ms-2">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

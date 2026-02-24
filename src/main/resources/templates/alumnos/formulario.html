@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Formulario Alumno</title>
+    <!-- Bootstrap 5.3.8 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Barra de navegacion -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">📚 BiblioBox</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/alumnos">Alumnos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/prestamos">Préstamos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/informes">Informes KPI</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1 class="mb-4" th:text="${titulo}">Formulario Alumno</h1>
+
+        <!-- Formulario -->
+        <form th:action="@{/alumnos/guardar}" th:object="${alumno}" method="post" class="col-md-6">
+            
+            <!-- Campo oculto ID -->
+            <input type="hidden" th:field="*{id}"/>
+
+            <!-- Campo Nombre -->
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre *</label>
+                <input type="text" th:field="*{nombre}" class="form-control" id="nombre" required/>
+                <span class="text-danger" th:if="${#fields.hasErrors('nombre')}" 
+                      th:errors="*{nombre}">Error</span>
+            </div>
+
+            <!-- Campo Curso -->
+            <div class="mb-3">
+                <label for="curso" class="form-label">Curso *</label>
+                <input type="text" th:field="*{curso}" class="form-control" id="curso" 
+                       placeholder="Ej: 1ºESO-A" required/>
+                <span class="text-danger" th:if="${#fields.hasErrors('curso')}" 
+                      th:errors="*{curso}">Error</span>
+            </div>
+
+            <!-- Campo Email -->
+            <div class="mb-3">
+                <label for="email" class="form-label">Email (opcional)</label>
+                <input type="email" th:field="*{email}" class="form-control" id="email"/>
+                <span class="text-danger" th:if="${#fields.hasErrors('email')}" 
+                      th:errors="*{email}">Error</span>
+            </div>
+
+            <!-- Botones -->
+            <div>
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a th:href="@{/alumnos}" class="btn btn-secondary ms-2">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listado de Préstamos</title>
+    <!-- Bootstrap 5.3.8 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Barra de navegacion -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">📚 BiblioBox</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/alumnos">Alumnos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/prestamos">Préstamos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/informes">Informes KPI</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1 class="mb-4">Listado de Préstamos</h1>
+
+        <!-- Boton para crear nuevo prestamo -->
+        <a th:href="@{/prestamos/nuevo}" class="btn btn-primary mb-3">Nuevo Préstamo</a>
+
+        <!-- Tabla de prestamos -->
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Título Libro</th>
+                    <th>Alumno</th>
+                    <th>Fecha Préstamo</th>
+                    <th>Devuelto</th>
+                    <th>Fecha Devolución</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="prestamo : ${prestamos}">
+                    <td th:text="${prestamo.id}"></td>
+                    <td th:text="${prestamo.tituloLibro}"></td>
+                    <td th:text="${prestamo.alumno.nombre}"></td>
+                    <td th:text="${#temporals.format(prestamo.fechaPrestamo, 'dd/MM/yyyy')}"></td>
+                    <td>
+                        <span th:if="${prestamo.devuelto}" class="badge bg-success">Sí</span>
+                        <span th:unless="${prestamo.devuelto}" class="badge bg-warning">No</span>
+                    </td>
+                    <td th:text="${prestamo.fechaDevolucion != null ? #temporals.format(prestamo.fechaDevolucion, 'dd/MM/yyyy') : '-'}"></td>
+                    <td>
+                        <!-- Boton editar -->
+                        <a th:href="@{/prestamos/editar/{id}(id=${prestamo.id})}" 
+                           class="btn btn-sm btn-warning">Editar</a>
+                        
+                        <!-- Boton eliminar -->
+                        <a th:href="@{/prestamos/eliminar/{id}(id=${prestamo.id})}" 
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('¿Eliminar préstamo?')">Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
